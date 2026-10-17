@@ -1,0 +1,8 @@
+embed_dim: 256
+decoder_dim: 256
+decoder_steps: 4
+decoder_blocks: 3
+grades: 5
+signs: 3
+region_classes: 5
+dropout: 0.0

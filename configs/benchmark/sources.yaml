@@ -1,0 +1,46 @@
+source_registry:
+  S1:
+    name: Skin Condition Image Network
+    role: ordinal annotation layer
+    images: 2204
+    dark_share: 0.34
+    url: https://github.com/google-research-datasets/scin
+    licence: CC BY 4.0
+  S2:
+    name: Dermatologist-bordered psoriasis area collection
+    role: guideline area reference
+    images: 406
+    dark_share: 0.27
+    url: null
+    licence: not stated in the manuscript
+  S3:
+    name: Fitzpatrick17k psoriasis class
+    role: external tone span
+    images: 1332
+    dark_share: 0.48
+    url: https://github.com/mattgroh/fitzpatrick17k
+    licence: CC BY-NC 4.0
+probes:
+  ISIC2018:
+    images: 2594
+    url: https://challenge.isic-archive.com/data/
+  PH2:
+    images: 200
+    url: https://www.fc.up.pt/addi/ph2%20database.html
+  HAM10000:
+    role: source collection behind ISIC 2018
+benchmark:
+  images: 3942
+  plaques: 4186
+  sessions: 1164
+  session_composition:
+    four_regions: 1024
+    three_regions: 96
+    two_regions: 44
+  split_plaques: [2513, 628, 1045]
+  split_sessions: [698, 175, 291]
+  external_plaques: 738
+  external_sessions: 246
+  test_region_shares: [0.146, 0.344, 0.262, 0.248]
+  test_tone_shares: [0.618, 0.382]
+  duplicate_hamming: 6

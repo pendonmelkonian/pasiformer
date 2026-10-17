@@ -1,0 +1,718 @@
+{
+  "algorithm": "sha256",
+  "file_count": 142,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "e2150207f88925599404f0d31c8ecf6b0b93d54df7bcb9e2aabb8a29f3410911",
+      "size": 162
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "sha256": "03058a30d805c320a06d87862894adb5a6d7cb31743cc0439445f964ec0d7920",
+      "size": 492
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "84816ae535f197866f289a83081871c174302b21ed416837ebb6eec7000d69b8",
+      "size": 656
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3d4c3bc72e310f373d56151af2c960f3c5bd5d6f27707fb680b6a19e1fb23555",
+      "size": 1075
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "9bb01922b1a4fb8fbd08f8ff82227c33dfd655e074241d30baa25db57c5885e3",
+      "size": 1206
+    },
+    {
+      "path": "README.md",
+      "sha256": "09715e7d7e6bc8403017683fe45d4158207a98a1acb2bdf12c397896a5a4f3a3",
+      "size": 10651
+    },
+    {
+      "path": "claim_to_code.json",
+      "sha256": "b36f4fe5718b8c419e01db8e90dea406ad5f8be914f0fe8e36a708efc106427f",
+      "size": 14241
+    },
+    {
+      "path": "configs/benchmark/cohort.yaml",
+      "sha256": "e55c3f27eda267ac62aaed21cfce76ef58faabd97db0189859544c0b888ddcef",
+      "size": 549
+    },
+    {
+      "path": "configs/benchmark/sources.yaml",
+      "sha256": "4bc4c97b9323d18f628f252d7b0e5cbb4ccc76d2fdeef71b9b8689008f0c1f91",
+      "size": 1197
+    },
+    {
+      "path": "configs/experiment/_smoke.yaml",
+      "sha256": "2336babd9ab4c78d69ae4620ca560ecf3b6a7d0c1c63a66dbae5a7fdf259dac8",
+      "size": 849
+    },
+    {
+      "path": "configs/experiment/ablation_no_group_dro.yaml",
+      "sha256": "b503fa8aaa00aa18673f6a39711139b48d54cea29a8a7c0f78270eaefe756dd4",
+      "size": 605
+    },
+    {
+      "path": "configs/experiment/ablation_no_temperature.yaml",
+      "sha256": "b0b7c215b153f9f1ea0431df3f0fa97c9fb50c0873050be137804f85f0a31782",
+      "size": 629
+    },
+    {
+      "path": "configs/experiment/ablation_no_tone_adversarial.yaml",
+      "sha256": "0b2be3a86d1e0e6f1abc1286eacf49579960471e6690fe75055074468068d5cb",
+      "size": 619
+    },
+    {
+      "path": "configs/experiment/ablation_nominal_heads.yaml",
+      "sha256": "a3c5d3e7bfed7f8031a263ad16e93d3803a233f8c49958690d77bb717ac3449e",
+      "size": 615
+    },
+    {
+      "path": "configs/experiment/ablation_private_severity.yaml",
+      "sha256": "5ff4e9c0b850f8f00a13c23fe7e6862127e2bb04234a25a300f8702533611936",
+      "size": 638
+    },
+    {
+      "path": "configs/experiment/ablation_random_encoder.yaml",
+      "sha256": "5c39ac7a91feb47660fa318435d152d8628a9fc5b4d95eff432be98a167d856c",
+      "size": 702
+    },
+    {
+      "path": "configs/experiment/ablation_regressed_area.yaml",
+      "sha256": "3fd645e015c6fab58a68d16b2b417abd66ce633083e0f906479f1beb6aac0a76",
+      "size": 623
+    },
+    {
+      "path": "configs/experiment/ablation_single_image_sessions.yaml",
+      "sha256": "39eae3f1a8fb2595a0c3dbdea1516fcc65df7e9b6e1d57bab15bf7dba2644685",
+      "size": 617
+    },
+    {
+      "path": "configs/experiment/ablation_uniform_region_weights.yaml",
+      "sha256": "e26169c20136ed0c0184f79f53d7b086f7a97b2762fc16073c4916f954d58ace",
+      "size": 676
+    },
+    {
+      "path": "configs/experiment/baseline_dinov3_nominal_region.yaml",
+      "sha256": "ebaa8f697156d4fa0078c72d3c4fd0f61d77e02491e67b03be06d4abb7812e80",
+      "size": 586
+    },
+    {
+      "path": "configs/experiment/baseline_dinov3_uniform.yaml",
+      "sha256": "83641f4941d600ec7c301dec9f8a3b34350b0911d797b56aea22226e45460052",
+      "size": 580
+    },
+    {
+      "path": "configs/experiment/baseline_medsam_nominal.yaml",
+      "sha256": "4a2a842fa8b3bf82499caa4b486be26a7cdd2d9c7fb86541a7c90f99ad2908c3",
+      "size": 566
+    },
+    {
+      "path": "configs/experiment/baseline_one_step_resnet152.yaml",
+      "sha256": "4845eb93a16209a8e4b545c5aded2d8f1344c23bfd19e76b1f256b23555d0b49",
+      "size": 566
+    },
+    {
+      "path": "configs/experiment/baseline_panderm_multitask.yaml",
+      "sha256": "7c2a3cf97c65f3e074118a8b0476df966bb6091f676c77c66c2c67fc45924e01",
+      "size": 573
+    },
+    {
+      "path": "configs/experiment/baseline_panderm_one_step.yaml",
+      "sha256": "f955a318cea41bb3302cf8fa13c04dc49a80f1a5491b9fc8d0e75cce77f343ea",
+      "size": 563
+    },
+    {
+      "path": "configs/experiment/baseline_segformer_mlp.yaml",
+      "sha256": "c6d588092153a80aa098240ebcaded503b4d969bdf134ab02d5dc18926f7b2fb",
+      "size": 569
+    },
+    {
+      "path": "configs/experiment/baseline_segmentation_specialist.yaml",
+      "sha256": "897359fe20308aed5afdaed8b4da9d4540998fb06fd55c17aec5446cc7435178",
+      "size": 587
+    },
+    {
+      "path": "configs/experiment/baseline_swin_nominal_uniform.yaml",
+      "sha256": "ba2271dfbb9f2a2f781149e359d39f773855b712798b9794af6b0488b2b0b7cd",
+      "size": 577
+    },
+    {
+      "path": "configs/experiment/baseline_unet_nominal_rule.yaml",
+      "sha256": "b7fa7b135ae739ad72079f51ced741313beac6661606008dff5d92f2c93d5662",
+      "size": 569
+    },
+    {
+      "path": "configs/experiment/main.yaml",
+      "sha256": "7ee3e491251e8fbfecf4e36a89b53b5558a34bd159a3e5d5a73fe7186d95927a",
+      "size": 1731
+    },
+    {
+      "path": "configs/experiment/pasiformer_unconstrained.yaml",
+      "sha256": "1dd5a3d778764d16e229ffc9f0454522d3dece3e2673c3d9f8a093e3f52fd075",
+      "size": 619
+    },
+    {
+      "path": "configs/experiment/supplementary_calibration.yaml",
+      "sha256": "43099677fadd8378c5c9ead46d21d938cef681c89844c52e6a933f787c8a4168",
+      "size": 645
+    },
+    {
+      "path": "configs/experiment/supplementary_scaling.yaml",
+      "sha256": "558d30a587e7735e0a7c00a230f722a92512055b373bb9dfecc411b12f45b561",
+      "size": 669
+    },
+    {
+      "path": "configs/experiment/supplementary_transfer.yaml",
+      "sha256": "554b0b5f1692765e20ff47268b00fafcef63946140d3534340971c3180c3164f",
+      "size": 661
+    },
+    {
+      "path": "configs/model/encoder.yaml",
+      "sha256": "0e4a761fcaa4a751f5f930ad83d43e3d96916b5cd5546dd2a290ceff9b4d5b61",
+      "size": 180
+    },
+    {
+      "path": "configs/model/heads.yaml",
+      "sha256": "2f41d4a34cd306f4a50717d23e261d54ecb59e63d210ca0f4423c4560118629b",
+      "size": 117
+    },
+    {
+      "path": "configs/train/protocol.yaml",
+      "sha256": "25b30ef5cb1745ae205f329cdaece5e944324fd20ca6b2469b04f68334c935d9",
+      "size": 410
+    },
+    {
+      "path": "dataset_urls.txt",
+      "sha256": "3181e7a467b7fbbde63eb91f9329afd2cad85db8796e7f35f7ead29fac6471aa",
+      "size": 798
+    },
+    {
+      "path": "environment.yml",
+      "sha256": "9935bb2f87fb21e4fa5b66445d92b9beebeaf2559dce218cc6d90165762b21bf",
+      "size": 167
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "8f32c690781071d4328b8e7f78a7298749dccd9cb35d2e5328b5b4e93710cf44",
+      "size": 1275
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "4f0bf89ba2b1ac8038b8e0ba479e21d51e32021568a604f8009b5367fefcf965",
+      "size": 105
+    },
+    {
+      "path": "scripts/launch_eval.sh",
+      "sha256": "7ff0b993134f2b75bfdb3d7ea4e45cac098061262af8e810effd536fede1e182",
+      "size": 474
+    },
+    {
+      "path": "scripts/launch_train.sh",
+      "sha256": "893e70e4741995bcac7828a78da3cf5edd0055fede5d350209f52c06e71e7386",
+      "size": 369
+    },
+    {
+      "path": "scripts/prepare_data.sh",
+      "sha256": "d3685cd071b4274e316a2b7c78a2b4377a7aa514370af5837a0921437e4a02ac",
+      "size": 234
+    },
+    {
+      "path": "scripts/verify.sh",
+      "sha256": "be91f56c8bf996e60b16ae492134271ac5f2c9bd3cb9c8eb01d0b6eb4e3e5374",
+      "size": 132
+    },
+    {
+      "path": "src/pasiformer/__init__.py",
+      "sha256": "29788c4d053472dffc6708a14155c22e713870ab50124cdb26f317474dbb84d6",
+      "size": 57
+    },
+    {
+      "path": "src/pasiformer/audit/__init__.py",
+      "sha256": "c0dd3a7056b1b95c751e3c005e03f4fa9c90cdc6eefeef27d4e77b32573b3500",
+      "size": 43
+    },
+    {
+      "path": "src/pasiformer/audit/checks.py",
+      "sha256": "8e7097395ec06c98374fc00d56fd0e8b7f33649d65a717695885e2d5feca599d",
+      "size": 33803
+    },
+    {
+      "path": "src/pasiformer/audit/claims.py",
+      "sha256": "e7a3ce0edf72464c88c46e8345fbb173f0f002ce38942d0683d08a3646b113cf",
+      "size": 8119
+    },
+    {
+      "path": "src/pasiformer/audit/manifest.py",
+      "sha256": "22c68326421178f7954d9731c56cf3b749a713289b62ca447402b7d2be543a51",
+      "size": 2618
+    },
+    {
+      "path": "src/pasiformer/audit/manuscript.py",
+      "sha256": "c780cbeac0bff04794055adecba34daf45e9d5de397bb8ebb505f000c3826926",
+      "size": 18919
+    },
+    {
+      "path": "src/pasiformer/audit/verify.py",
+      "sha256": "58e3b930f674d6a692ee3e050d9c5d929990146f3d03414220c5ea441d3da3ad",
+      "size": 16643
+    },
+    {
+      "path": "src/pasiformer/cli/__init__.py",
+      "sha256": "9dea16e829ef6637bcc30fd05559db8fb476d4a982c91b62ac50136aecfdce60",
+      "size": 33
+    },
+    {
+      "path": "src/pasiformer/cli/cohort.py",
+      "sha256": "35e20bc5bc9b4c20bf80412522dbeb2ce74442aa772f85edf675e760aaff3808",
+      "size": 1194
+    },
+    {
+      "path": "src/pasiformer/cli/common.py",
+      "sha256": "fe16fec53cffdc51a86ca5bc396bbe4bd4862235a2ea76fcecc39cc690e368bb",
+      "size": 1401
+    },
+    {
+      "path": "src/pasiformer/cli/evaluate.py",
+      "sha256": "53475aed7f665ef222b45db0b5297fde66b2a9dc0e4abe95448389e29afd7e45",
+      "size": 3368
+    },
+    {
+      "path": "src/pasiformer/cli/ladder.py",
+      "sha256": "537b939b2746ccaae82c6a8645c8e26e13b10090651cb25dd896e743d74f8d0a",
+      "size": 1652
+    },
+    {
+      "path": "src/pasiformer/cli/train.py",
+      "sha256": "4320bb512629cde3e37861672d0088c94bcdc3644bbe19ccef90ed91ab873f54",
+      "size": 3452
+    },
+    {
+      "path": "src/pasiformer/cli/verify.py",
+      "sha256": "0f1e7a660589d3e76ba715849722d73d4f1e61b447ed58fc50479ca53384daef",
+      "size": 863
+    },
+    {
+      "path": "src/pasiformer/conformal/__init__.py",
+      "sha256": "b15789a2713e12872ccd51cde6c4332202d7508f4aeb1591db665a6d2084b309",
+      "size": 40
+    },
+    {
+      "path": "src/pasiformer/conformal/selective.py",
+      "sha256": "fda7676c991457ce0569b980d400216ef9cbeee62dd34b3e78eefe5f90fbb8bb",
+      "size": 2232
+    },
+    {
+      "path": "src/pasiformer/conformal/split.py",
+      "sha256": "fb6084a5361f09655e16f8e10cf1f6c3a939a0fbf96091d64d033e5b6d7a46cb",
+      "size": 2123
+    },
+    {
+      "path": "src/pasiformer/conformal/temperature.py",
+      "sha256": "e0a58b501773e45bb17cf0347b415c80781398a43ff30a259bb80f09cab5dd52",
+      "size": 3636
+    },
+    {
+      "path": "src/pasiformer/corpus/__init__.py",
+      "sha256": "096aabee7ab3c222ab9805a57f44cb8a9c4908e9389817485f07c73334b2c9b1",
+      "size": 35
+    },
+    {
+      "path": "src/pasiformer/corpus/consensus.py",
+      "sha256": "0f0d849fe10bff1e848322fd2499ca4d197968d914ca657b927358f4e7cd5b0c",
+      "size": 1869
+    },
+    {
+      "path": "src/pasiformer/corpus/dataset.py",
+      "sha256": "92b04056b6bdd007dc58c1d6430a2a0495c8638118f3bb6f6b5f7facc4b9250d",
+      "size": 8147
+    },
+    {
+      "path": "src/pasiformer/corpus/dedup.py",
+      "sha256": "0843c5f2de352a95160c86a86d6f7e3e78b4426206877de19a469da87482b988",
+      "size": 3017
+    },
+    {
+      "path": "src/pasiformer/corpus/records.py",
+      "sha256": "d76e4a5845783e5b78f6d2df4319780a3b1cb2a5d60457d096cf07ddeb0e5076",
+      "size": 6473
+    },
+    {
+      "path": "src/pasiformer/corpus/sources.py",
+      "sha256": "78a26797d693f52039e2ca27902213f8846a00c78209c8773ffdf92870b5ee0c",
+      "size": 2459
+    },
+    {
+      "path": "src/pasiformer/corpus/splits.py",
+      "sha256": "dde9155df350ea3102de1bc70f9ebef974087a20ac3fddaee948fcf5976ae525",
+      "size": 3458
+    },
+    {
+      "path": "src/pasiformer/corpus/table.py",
+      "sha256": "30ffd090ffa998cda6ac63743af1218d98e616bbacf829a3e2f1b8b72cc9c2b2",
+      "size": 6908
+    },
+    {
+      "path": "src/pasiformer/corpus/transforms.py",
+      "sha256": "d2f12bb33920d75422244e5ac8211c1e2d6d2a60674dd9f27fde50585a298992",
+      "size": 1694
+    },
+    {
+      "path": "src/pasiformer/encoder/__init__.py",
+      "sha256": "8d18fed71c7d2b47dbeb9d0641e8ee3904da459d9b45f249d04e57b54c4a5c18",
+      "size": 24
+    },
+    {
+      "path": "src/pasiformer/encoder/cnn.py",
+      "sha256": "36b64f2401a31760296f1fc14ccdde985f500860a68bfed2f36a057790a826a5",
+      "size": 4891
+    },
+    {
+      "path": "src/pasiformer/encoder/factory.py",
+      "sha256": "3d9915342a244dd0c554c4dd44348f58fe10b29463e6188f825da6122240ede1",
+      "size": 3744
+    },
+    {
+      "path": "src/pasiformer/encoder/lora.py",
+      "sha256": "2aefca6579f0e1d2ca3702b34244fb0953e6073745b6a77c64a96014dd3bf44b",
+      "size": 1883
+    },
+    {
+      "path": "src/pasiformer/encoder/segformer.py",
+      "sha256": "5eb46cb9d4779028e892463d65a89bb9977572becd8b52ff7a854b98c4c5e48d",
+      "size": 6062
+    },
+    {
+      "path": "src/pasiformer/encoder/ssm.py",
+      "sha256": "53297954dc23c3b21c7050585093d0aee30bdb47d4d12487de359b5f98cce1f7",
+      "size": 4012
+    },
+    {
+      "path": "src/pasiformer/encoder/swin.py",
+      "sha256": "52b0b6d3f1b8f5c7c5d02782919fe70da26a7113d7c8bb7de72c246abeeb2e8e",
+      "size": 9097
+    },
+    {
+      "path": "src/pasiformer/encoder/vit.py",
+      "sha256": "ed3ecfab75ac9a48abf175a6619c4d4047e00ba162d5d8ff2789ad22d956745e",
+      "size": 9209
+    },
+    {
+      "path": "src/pasiformer/eval/__init__.py",
+      "sha256": "b48fe33de4c0e820a3ecffe4d0a20b63a194e365acfc72d2f18cdea0478e9941",
+      "size": 27
+    },
+    {
+      "path": "src/pasiformer/eval/calibrate.py",
+      "sha256": "b50249b95ea02917b6e5683df23d368a70dc8fc4bdd6e0b877b54a4527559df6",
+      "size": 1564
+    },
+    {
+      "path": "src/pasiformer/eval/ladder.py",
+      "sha256": "4a7bc7b7bf3030fe0d92ed5ea1be293ec7f13058b64c92015f94e48c1ae565c4",
+      "size": 1391
+    },
+    {
+      "path": "src/pasiformer/eval/predict.py",
+      "sha256": "6894342476fbadd81f5d0c94636496cef1eff945a55fe4f8873bc7d1bae578b7",
+      "size": 7744
+    },
+    {
+      "path": "src/pasiformer/eval/report.py",
+      "sha256": "ce7cd4c390b866113ed4b42d1dc8e52021aae5c9b2f5c0edac7708b25b942f12",
+      "size": 8334
+    },
+    {
+      "path": "src/pasiformer/heads/__init__.py",
+      "sha256": "3244cf61169e70269e93f8bcf35845c160f95e4f25b28ccda70241a0dcda3ca8",
+      "size": 23
+    },
+    {
+      "path": "src/pasiformer/heads/decoder.py",
+      "sha256": "d4a6c4e93d503f3ccf848af6107f322d5053f9d75163748ef2496de8c9cb7e05",
+      "size": 3800
+    },
+    {
+      "path": "src/pasiformer/heads/model.py",
+      "sha256": "7e9052a8a3c9e1405f59f78da9ffdfe8724d80d8c69d2832bd8d80c269007cba",
+      "size": 12549
+    },
+    {
+      "path": "src/pasiformer/heads/ordinal.py",
+      "sha256": "ed15e8fcc4c5b4d225f15ceb5da62411bc2ec3b24abaa30a75b4e31d67496469",
+      "size": 4467
+    },
+    {
+      "path": "src/pasiformer/heads/region.py",
+      "sha256": "f3077151062d052e2cd630b0f6a45f042d65a59855bac0c7f29e3419d2ac7850",
+      "size": 435
+    },
+    {
+      "path": "src/pasiformer/heads/severity.py",
+      "sha256": "c57fa9f08f3031a8e53592d4b14ea6a67d83a54b437decf0ec05cf19ab84acc0",
+      "size": 1366
+    },
+    {
+      "path": "src/pasiformer/measure/__init__.py",
+      "sha256": "9a324c5135e520a3bdd99ccf6d4dfbe3cbf2334dd032a52801918003d1f1d4aa",
+      "size": 30
+    },
+    {
+      "path": "src/pasiformer/measure/agreement.py",
+      "sha256": "ec4841d4a362c98099ab1da5d75f2a278628834faaf2f4d6609fb7ab2e3990ad",
+      "size": 4436
+    },
+    {
+      "path": "src/pasiformer/measure/bootstrap.py",
+      "sha256": "b1ae3c34b7521a0525b90f04fa019e7ac89797a7e278fa0b5062c1dc25778ed2",
+      "size": 2743
+    },
+    {
+      "path": "src/pasiformer/measure/calibration.py",
+      "sha256": "40a92194fded2685dce258446f2adad89eda566830613900c18973965bf1522e",
+      "size": 2580
+    },
+    {
+      "path": "src/pasiformer/measure/conformal.py",
+      "sha256": "0be309513e155e87d8887c4f36b5517a285a74898dec12e93c93d9c4175413a8",
+      "size": 2160
+    },
+    {
+      "path": "src/pasiformer/measure/decomposition.py",
+      "sha256": "f71bac5d0fc6a169443c0c37014d067fda961aede687578b676c7ea602359e56",
+      "size": 4820
+    },
+    {
+      "path": "src/pasiformer/measure/ordinal.py",
+      "sha256": "d60a26704d5ef9c81bc677adc8395c3d0cfec57b80e11c4322d6fed62f4815af",
+      "size": 3129
+    },
+    {
+      "path": "src/pasiformer/measure/segmentation.py",
+      "sha256": "24c3b1f202feda84bd9e2b13b7133fc8259f43ec7d8a8b8b9e8700edb8de2232",
+      "size": 3686
+    },
+    {
+      "path": "src/pasiformer/measure/subgroup.py",
+      "sha256": "1f4b00b4f0db92ab09afce16055555452f08f1f6b859a1a79ad6f33482d14f26",
+      "size": 2286
+    },
+    {
+      "path": "src/pasiformer/objectives/__init__.py",
+      "sha256": "3947341b8003a97c3413a223d8ec1b4809e5e59d7ef81969066df92b8081f358",
+      "size": 27
+    },
+    {
+      "path": "src/pasiformer/objectives/adversarial.py",
+      "sha256": "9f87e0d93de050f6659f2effeec17b0749f89d0195b6e9e6103f6b7f21d7090e",
+      "size": 1621
+    },
+    {
+      "path": "src/pasiformer/objectives/area.py",
+      "sha256": "c21a6881386c14c1ba77e581167967a0ac8963b5ba7be7ffd29e800c3ec664c4",
+      "size": 938
+    },
+    {
+      "path": "src/pasiformer/objectives/dro.py",
+      "sha256": "9efc6be30a3bb9d53036dcceadf19559a73df2b1504375012975e0dc7ac90995",
+      "size": 2270
+    },
+    {
+      "path": "src/pasiformer/objectives/region.py",
+      "sha256": "536bd280a0ad7f226f96fed23875590ab7755977d54d37427c40b0a3f84aa902",
+      "size": 511
+    },
+    {
+      "path": "src/pasiformer/objectives/segmentation.py",
+      "sha256": "9e578d25f476a5f42dbd07a2cda82b255c68d20cb2c3624d13f2ef5cdc35e463",
+      "size": 1639
+    },
+    {
+      "path": "src/pasiformer/objectives/total.py",
+      "sha256": "72dbda9891135d0fcf374058bf37ad49eff21c99b1c5ea667fc5fec86e6c8fc6",
+      "size": 5401
+    },
+    {
+      "path": "src/pasiformer/pasi/__init__.py",
+      "sha256": "78bf08dce2e3c2478f8aff13d9238fdcd1a8a4c4a97b6b0823731ba5ea8119cb",
+      "size": 33
+    },
+    {
+      "path": "src/pasiformer/pasi/aggregate.py",
+      "sha256": "c6f298db4fa938d09109a60ee77800d95eda538fa25f0a5bf91062759fdfe802",
+      "size": 2759
+    },
+    {
+      "path": "src/pasiformer/pasi/area.py",
+      "sha256": "06dcfd4c5751e75ee79017ed80552c1ac789bdbfd081f2431a8fa7270a907d57",
+      "size": 1779
+    },
+    {
+      "path": "src/pasiformer/pasi/regions.py",
+      "sha256": "ea9999fb306f1057acaca7dc675ed8de24cde1c35cff89987be9b28815ca7801",
+      "size": 1408
+    },
+    {
+      "path": "src/pasiformer/shared/__init__.py",
+      "sha256": "03b5881a9c9d767f62dab771f7ef4eced75eb021e5e7d5e951aa15bdc71ae3c5",
+      "size": 45
+    },
+    {
+      "path": "src/pasiformer/shared/config.py",
+      "sha256": "c087c3f99f73bc5c2cb82250aabab98bf56524878044a190717a753f9095e7d8",
+      "size": 17902
+    },
+    {
+      "path": "src/pasiformer/shared/io.py",
+      "sha256": "6553ba1d65710f9fff47ee83c2c0240acea839fda0299168856a7104795b849e",
+      "size": 1401
+    },
+    {
+      "path": "src/pasiformer/shared/logging.py",
+      "sha256": "76a83ce3f408b5755584a7ba7abb642921b414748655f193f8ab447fefdf2c5d",
+      "size": 509
+    },
+    {
+      "path": "src/pasiformer/shared/seeding.py",
+      "sha256": "a8a81a3c40d9046b5f8b43ecc5908d0e147ff6c340df3cab2cee8bde84059a96",
+      "size": 742
+    },
+    {
+      "path": "src/pasiformer/train/__init__.py",
+      "sha256": "c2c0c442e3829ff7e79d70604aff6db986b97700dd21babac189c6b3f617fc3d",
+      "size": 26
+    },
+    {
+      "path": "src/pasiformer/train/amp.py",
+      "sha256": "351ba1fa435b57b7e85db54c37a468da58b091d2248071640008592e02ab8f54",
+      "size": 791
+    },
+    {
+      "path": "src/pasiformer/train/checkpoint.py",
+      "sha256": "080d644002333038f171b9c52b3898404972d9b2335415b7ed185055299c3e7a",
+      "size": 2616
+    },
+    {
+      "path": "src/pasiformer/train/data.py",
+      "sha256": "ae95f9a80b7ab7e5f6cdf337be00b5132ebce85812749a4dc208751a7e6873eb",
+      "size": 1774
+    },
+    {
+      "path": "src/pasiformer/train/loop.py",
+      "sha256": "24d0227e2825583f5f18717a3e85c3dee0d136abfd6e561ae1b7bff3270d22fa",
+      "size": 11180
+    },
+    {
+      "path": "src/pasiformer/train/optim.py",
+      "sha256": "1cb53a7cd46367962d7cd1f323e7e005c6af887d31465b47340cc8e69ddc2809",
+      "size": 1460
+    },
+    {
+      "path": "src/pasiformer/train/schedule.py",
+      "sha256": "40ad9fbfc526fda4996078e4d0e4afa33409c093e8b7ed1fcc549cddb39f4102",
+      "size": 876
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "7e9af23c4d8769e855436c950c52874ef9d5ac0c36f24531913b3ca965d6860f",
+      "size": 20
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "a06b486e80f001fce984e6bc69b2efaeadacc13a1739c50d637f14e6f5bed136",
+      "size": 1429
+    },
+    {
+      "path": "tests/test_checkpoint.py",
+      "sha256": "fbb7b2d80276185cfc992b291dd68a19ac9815ab79375b28e15d2d30f72a17ba",
+      "size": 2408
+    },
+    {
+      "path": "tests/test_config.py",
+      "sha256": "0ef92967af487e12c9de14a3afcb8c8b0005c666750a09b7cef96aedd62dc94a",
+      "size": 1776
+    },
+    {
+      "path": "tests/test_conformal.py",
+      "sha256": "f71309b6140be4e9929a29cf7a70357a8276350e07590295f671b7604989eaee",
+      "size": 3135
+    },
+    {
+      "path": "tests/test_dedup.py",
+      "sha256": "38d9057b361e5aff98044b28376f7f06b7c999302ba75d4d9d7fbcba00d5d20d",
+      "size": 1191
+    },
+    {
+      "path": "tests/test_encoder.py",
+      "sha256": "0c445a685bd8e178e6e4d09994733268f4e2f99f00f782f7ec161303ef3c63d7",
+      "size": 2755
+    },
+    {
+      "path": "tests/test_guideline.py",
+      "sha256": "c3728588f019d529f2913fc26a94cee1252f1bb832bac5093e691852da6136af",
+      "size": 1929
+    },
+    {
+      "path": "tests/test_losses.py",
+      "sha256": "a76c8d62cfdbca28de33ebef5ad90a80ee97f7aac7dc2395c1ca9fbe8dea478e",
+      "size": 2509
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "sha256": "62261fb3367d8bf6b541c66b6c4f93e61e186d37a01914fca67925e9e448df55",
+      "size": 1405
+    },
+    {
+      "path": "tests/test_manuscript.py",
+      "sha256": "3a3b76a57e53bb98e529f69c465c902437ad31b72f365734f66c5eef1154510b",
+      "size": 2026
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "sha256": "20e1895499e28f55f74db5633c26a9576fcda105a5c96841de2ac8648f60e826",
+      "size": 5051
+    },
+    {
+      "path": "tests/test_model.py",
+      "sha256": "14eb82efaa23ad6aaf35b1e2b5258e39d4c8cd7bd2b3cc6dd7e7bcd04a04b97d",
+      "size": 3548
+    },
+    {
+      "path": "tests/test_ordinal.py",
+      "sha256": "a01d940b0b0aaf86fc36f9eef831c7c71eaf01bb9f696cefcbd80128c5130806",
+      "size": 2517
+    },
+    {
+      "path": "tests/test_records.py",
+      "sha256": "7f75f1a07a52850403285e7ccd627e44509145c54a4bd4e860d74b8a3ce49307",
+      "size": 2589
+    },
+    {
+      "path": "tests/test_splits.py",
+      "sha256": "5db1ba684bf8adf0a9d091c5c5f6d68f7b187fd5cca3a842685206bcd16eb4aa",
+      "size": 2453
+    },
+    {
+      "path": "tests/test_table.py",
+      "sha256": "74de37dba3edc11d4dd864489a87a494b67369203adc7bd89d64fd971a650d4f",
+      "size": 3284
+    },
+    {
+      "path": "tests/test_training_smoke.py",
+      "sha256": "85c54816bbdf50c614a895b92906ba77e9beff422ad3371c4cbd789fa3a12753",
+      "size": 2300
+    },
+    {
+      "path": "verification_report.json",
+      "sha256": "8258a7025fa23893318edbac595848560ff1d1fedf1793ab5aff6ca86648eb51",
+      "size": 37617
+    }
+  ],
+  "package": "pasiformer",
+  "schema": 1
+}

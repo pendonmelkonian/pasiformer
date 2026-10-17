@@ -1,0 +1,1296 @@
+{
+  "checks": [
+    {
+      "claim": "Main configuration preserves the paper's loss weights and geometry",
+      "detail": "main configuration matches Eq. (2), the four-region weights, 1024-pixel input and the conformal settings",
+      "evidence": {
+        "alpha": 0.1,
+        "guideline": [
+          0.1,
+          0.3,
+          0.2,
+          0.4
+        ],
+        "image_size": 1024,
+        "loss_weights": [
+          1.0,
+          0.4,
+          0.3,
+          0.25,
+          0.1
+        ]
+      },
+      "family": "configuration",
+      "identifier": "C01",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Eq. (1) aggregation matches the manual weighted sum",
+      "detail": "aggregator reproduces Eq. (1) and zeroes unobserved regions",
+      "evidence": {
+        "scores": [
+          10.5,
+          7.300000190734863
+        ]
+      },
+      "family": "guideline",
+      "identifier": "C02",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Area band equals min(6, ceil(6 rho)) with a straight-through gradient",
+      "detail": "area band matches min(6, ceil(6 rho)) with a unit-scaled straight-through gradient",
+      "evidence": {
+        "bands": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          6.0
+        ]
+      },
+      "family": "guideline",
+      "identifier": "C03",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Ordinal head is monotone, normalised and expectation-consistent",
+      "detail": "ordinal head is monotone, normalised and expectation-consistent",
+      "evidence": {
+        "after": 0.526398241519928,
+        "before": 1.0640984773635864
+      },
+      "family": "ordinal",
+      "identifier": "C04",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Full forward pass returns mask, signs, region and score tensors",
+      "detail": "full forward pass returns a 64x64 mask, three five-level sign distributions and a scalar score per region",
+      "evidence": {
+        "grades": [
+          2,
+          3,
+          5
+        ],
+        "grid": 4,
+        "mask": [
+          2,
+          1,
+          64,
+          64
+        ]
+      },
+      "family": "model",
+      "identifier": "C05",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Session loss reaches every task head and the adapters",
+      "detail": "the session loss reaches the mask, ordinal, region and severity heads and the adapters",
+      "evidence": {
+        "terms": {
+          "adversarial": 0.68384850025177,
+          "area": 0.5122856497764587,
+          "dro": 0.6700883507728577,
+          "ordinal": 0.5545771718025208,
+          "region": 1.840766191482544,
+          "seg": 1.279054880142212,
+          "session": 0.6662411689758301,
+          "total": 3.625772476196289
+        }
+      },
+      "family": "model",
+      "identifier": "C06",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "An optimizer step updates trainable parameters",
+      "detail": "three optimizer steps updated the trainable heads",
+      "evidence": {
+        "change": 0.23721277713775635
+      },
+      "family": "training",
+      "identifier": "C07",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Checkpoint round-trip restores parameters, epoch and seed",
+      "detail": "checkpoint round-trip restores parameters, epoch, seed and DRO state",
+      "evidence": {
+        "epoch": 4
+      },
+      "family": "training",
+      "identifier": "C08",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "A closed loop reduces the objective",
+      "detail": "a closed training loop reduces the objective on a fixed tensor batch",
+      "evidence": {
+        "first": 3.7125067710876465,
+        "last": 3.1949355602264404
+      },
+      "family": "training",
+      "identifier": "C09",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Group DRO up-weights the harder stratum",
+      "detail": "group DRO up-weights the harder stratum and keeps a simplex",
+      "evidence": {
+        "weights": [
+          0.44769206643104553,
+          0.5523079037666321
+        ]
+      },
+      "family": "fairness",
+      "identifier": "C10",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Gradient reversal flips the adversarial gradient",
+      "detail": "gradient reversal negates the upstream gradient",
+      "evidence": {
+        "gradient": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "family": "fairness",
+      "identifier": "C11",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Split conformal reaches nominal coverage",
+      "detail": "split conformal reaches 0.90 coverage on an exchangeable residual set",
+      "evidence": {
+        "coverage": 0.896,
+        "quantile": 0.8999013688818351
+      },
+      "family": "conformal",
+      "identifier": "C12",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Temperature scaling reduces NLL",
+      "detail": "temperature scaling reduces NLL on overconfident probabilities",
+      "evidence": {
+        "after": 0.3669252906374205,
+        "before": 0.9603354063728957,
+        "temperature": 4.020000000000003
+      },
+      "family": "calibration",
+      "identifier": "C13",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "CCC, ICC(2,1), QWK and Dice reach their identities",
+      "detail": "CCC, ICC(2,1), QWK and Dice reach their identities",
+      "evidence": {},
+      "family": "metrics",
+      "identifier": "C14",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Duplicate grouping is transitive",
+      "detail": "dHash grouping merges chained near-duplicates transitively",
+      "evidence": {
+        "groups": [
+          [
+            "p0",
+            "p1",
+            "p3"
+          ],
+          [
+            "p2"
+          ]
+        ]
+      },
+      "family": "corpus",
+      "identifier": "C15",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Cohort reader rejects out-of-range grades",
+      "detail": "the cohort reader accepts a valid row and rejects an out-of-range grade",
+      "evidence": {},
+      "family": "corpus",
+      "identifier": "C16",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Session collation pads and preserves labels",
+      "detail": "session collation pads two regions into a single session tensor",
+      "evidence": {
+        "shape": [
+          1,
+          2,
+          3,
+          32,
+          32
+        ]
+      },
+      "family": "corpus",
+      "identifier": "C17",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "All comparison encoders return four pyramid levels",
+      "detail": "all four comparison encoders return a four-level pyramid",
+      "evidence": {
+        "shapes": {
+          "gated_unet_small": [
+            [
+              1,
+              8,
+              64,
+              64
+            ],
+            [
+              1,
+              16,
+              32,
+              32
+            ],
+            [
+              1,
+              32,
+              16,
+              16
+            ],
+            [
+              1,
+              128,
+              4,
+              4
+            ]
+          ],
+          "segformer_small": [
+            [
+              1,
+              16,
+              16,
+              16
+            ],
+            [
+              1,
+              32,
+              8,
+              8
+            ],
+            [
+              1,
+              64,
+              4,
+              4
+            ],
+            [
+              1,
+              96,
+              2,
+              2
+            ]
+          ],
+          "swin_tiny": [
+            [
+              1,
+              32,
+              16,
+              16
+            ],
+            [
+              1,
+              64,
+              8,
+              8
+            ],
+            [
+              1,
+              128,
+              4,
+              4
+            ],
+            [
+              1,
+              256,
+              2,
+              2
+            ]
+          ],
+          "unet_small": [
+            [
+              1,
+              8,
+              64,
+              64
+            ],
+            [
+              1,
+              16,
+              32,
+              32
+            ],
+            [
+              1,
+              32,
+              16,
+              16
+            ],
+            [
+              1,
+              128,
+              4,
+              4
+            ]
+          ]
+        }
+      },
+      "family": "ladder",
+      "identifier": "C18",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Seeded forwards are reproducible",
+      "detail": "seeded forwards are bit-identical",
+      "evidence": {
+        "logits": -285.4104919433594
+      },
+      "family": "model",
+      "identifier": "C19",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Manifest excludes itself and verifies",
+      "detail": "manifest excludes itself and verifies every shipped file",
+      "evidence": {
+        "files": 2
+      },
+      "family": "integrity",
+      "identifier": "C20",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Package meets the line budget",
+      "detail": "the package meets the effective line budget",
+      "evidence": {
+        "lines": 7076,
+        "modules": 78
+      },
+      "family": "engineering",
+      "identifier": "C21",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "README omits forbidden sections",
+      "detail": "README omits the three forbidden section headings",
+      "evidence": {},
+      "family": "engineering",
+      "identifier": "C22",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Dataset list holds absolute HTTPS sources",
+      "detail": "dataset list holds only absolute HTTPS sources",
+      "evidence": {
+        "count": 4
+      },
+      "family": "engineering",
+      "identifier": "C23",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Ablation configurations match their variants",
+      "detail": "every ablation configuration names a matching variant",
+      "evidence": {
+        "variants": [
+          "ablation_no_group_dro",
+          "ablation_no_temperature",
+          "ablation_no_tone_adversarial",
+          "ablation_nominal_heads",
+          "ablation_private_severity",
+          "ablation_random_encoder",
+          "ablation_regressed_area",
+          "ablation_single_image_sessions",
+          "ablation_uniform_region_weights"
+        ]
+      },
+      "family": "ablations",
+      "identifier": "C24",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Region contributions reconstruct the term error",
+      "detail": "region contributions sum to the absolute term error",
+      "evidence": {
+        "total": 0.25
+      },
+      "family": "decomposition",
+      "identifier": "C25",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Subgroup gap and interval are consistent",
+      "detail": "subgroup gap and its bootstrap interval are consistent",
+      "evidence": {
+        "summary": {
+          "ci_high": -1.9333333333333333,
+          "ci_low": -2.3675,
+          "dark": 3.1999999999999997,
+          "difference": -2.166666666666666,
+          "gap": 2.166666666666666,
+          "light": 1.0333333333333334
+        }
+      },
+      "family": "fairness",
+      "identifier": "C26",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Session target equals the reference guideline sum",
+      "detail": "session target equals the reference guideline sum",
+      "evidence": {
+        "target": [
+          4.600000381469727
+        ]
+      },
+      "family": "guideline",
+      "identifier": "C27",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Session batch, loss, step, checkpoint and inference run end to end",
+      "detail": "session batch, loss, optimizer step, checkpoint and inference run end to end",
+      "evidence": {
+        "dice": 0.5713118645045725,
+        "loss": 3.8138463497161865,
+        "sessions": 1
+      },
+      "family": "data",
+      "identifier": "C28",
+      "paper_reference": "implementation",
+      "status": "PASS"
+    },
+    {
+      "claim": "Plaque splits sum to the reported 4,186 plaques",
+      "detail": "",
+      "evidence": {
+        "expected": 4186,
+        "observed": 4186,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "split.plaque_total",
+      "paper_reference": "Sec. 2.1 \u00b68",
+      "status": "PASS"
+    },
+    {
+      "claim": "Session splits sum to the reported 1,164 sessions",
+      "detail": "",
+      "evidence": {
+        "expected": 1164,
+        "observed": 1164,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "split.session_total",
+      "paper_reference": "Sec. 2.1 \u00b68",
+      "status": "PASS"
+    },
+    {
+      "claim": "region images implied by the session composition",
+      "detail": "composition yields 4472 region images against 4,186 plaques; gap 286",
+      "evidence": {
+        "expected": 4186,
+        "observed": 4472,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "split.region_image_total",
+      "paper_reference": "Sec. 2.1 \u00b68 and Table 1",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Session composition counts close to 1,164 sessions",
+      "detail": "",
+      "evidence": {
+        "expected": 1164,
+        "observed": 1164,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "split.session_counts",
+      "paper_reference": "Sec. 2.1 \u00b68",
+      "status": "PASS"
+    },
+    {
+      "claim": "Source image counts sum to the benchmark size",
+      "detail": "",
+      "evidence": {
+        "expected": 3942,
+        "observed": 3942,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "source.image_total",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Printed source share recomputes from its count",
+      "detail": "",
+      "evidence": {
+        "expected": 0.559,
+        "observed": 0.5591070522577372,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "source.share_s1",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Printed source share recomputes from its count",
+      "detail": "",
+      "evidence": {
+        "expected": 0.103,
+        "observed": 0.10299340436326737,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "source.share_s2",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Printed source share recomputes from its count",
+      "detail": "",
+      "evidence": {
+        "expected": 0.338,
+        "observed": 0.3378995433789954,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "source.share_s3",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Weighted dark-tone share recomputes from the three source shares",
+      "detail": "",
+      "evidence": {
+        "expected": 0.382,
+        "observed": 0.38011000000000006,
+        "tolerance": 0.003
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "source.dark_share",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Test region shares sum to one",
+      "detail": "",
+      "evidence": {
+        "expected": 1.0,
+        "observed": 1.0,
+        "tolerance": 1e-09
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "test.region_shares",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Fitzpatrick strata sum to one",
+      "detail": "",
+      "evidence": {
+        "expected": 1.0,
+        "observed": 1.0,
+        "tolerance": 1e-09
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "test.tone_shares",
+      "paper_reference": "Sec. 3.1 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Region contributions sum to the whole-patient MAE",
+      "detail": "",
+      "evidence": {
+        "expected": 2.97,
+        "observed": 2.9699999999999998,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.contribution_total",
+      "paper_reference": "Table 3, Total row",
+      "status": "PASS"
+    },
+    {
+      "claim": "Contribution column is reconstructible as weight times the guideline sum",
+      "detail": "ratios 3.56, 1.53, 2.00, 1.56",
+      "evidence": {
+        "expected": 1.0,
+        "observed": 2.3311,
+        "tolerance": 0.02
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.budget_reconstruction",
+      "paper_reference": "Table 3 note",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Lower-limb contribution is 2.8 times the head contribution",
+      "detail": "",
+      "evidence": {
+        "expected": 2.8,
+        "observed": 2.8095238095238093,
+        "tolerance": 0.02
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.contribution_ratio",
+      "paper_reference": "Sec. 3.4 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Lower-limb area error is 1.8 times the head area error",
+      "detail": "",
+      "evidence": {
+        "expected": 1.8,
+        "observed": 1.8387096774193548,
+        "tolerance": 0.05
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.area_ratio",
+      "paper_reference": "Sec. 3.4 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Lower limb carries 39.7% of the total error",
+      "detail": "",
+      "evidence": {
+        "expected": 0.397,
+        "observed": 0.3973063973063973,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.lower_share",
+      "paper_reference": "Sec. 3.4 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Head carries 14.1% of the total error",
+      "detail": "",
+      "evidence": {
+        "expected": 0.141,
+        "observed": 0.1414141414141414,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.head_share",
+      "paper_reference": "Sec. 3.4 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Total area MAE equals the reported 0.49",
+      "detail": "unweighted mean 0.450; test-share weighted 0.464",
+      "evidence": {
+        "expected": 0.49,
+        "observed": 0.4637,
+        "tolerance": 0.006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.total_area_mae",
+      "paper_reference": "Table 3, Total row",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Total sign MAE equals the reported 0.39",
+      "detail": "unweighted mean 0.3725; test-share weighted 0.3809",
+      "evidence": {
+        "expected": 0.39,
+        "observed": 0.3809,
+        "tolerance": 0.006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table3.total_sign_mae",
+      "paper_reference": "Table 3, Total row",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Every ablation row equals 2.97 plus its stated delta",
+      "detail": "",
+      "evidence": {
+        "expected": {
+          "adversarial": 0.05,
+          "group_dro": -0.03,
+          "mask": 0.21,
+          "ordinal": 0.12,
+          "pretraining": 0.77,
+          "region_aware": 0.07,
+          "session_pooling": 0.64,
+          "shared_severity": 0.14,
+          "temperature": 0.02
+        },
+        "observed": {
+          "adversarial": 0.05,
+          "group_dro": -0.03,
+          "mask": 0.21,
+          "ordinal": 0.12,
+          "pretraining": 0.77,
+          "region_aware": 0.07,
+          "session_pooling": 0.64,
+          "shared_severity": 0.14,
+          "temperature": 0.02
+        },
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table2.deltas",
+      "paper_reference": "Table 2 and Sec. 3.7",
+      "status": "PASS"
+    },
+    {
+      "claim": "Every remaining component costs at least 0.07 points when removed",
+      "detail": "the domain-adversarial row costs 0.05",
+      "evidence": {
+        "expected": 0.07,
+        "observed": 0.05,
+        "tolerance": 1e-09
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table2.minimum_component_cost",
+      "paper_reference": "Table 2 note",
+      "status": "FAIL"
+    },
+    {
+      "claim": "A strictly monotone post-hoc transform leaves the MAE unchanged",
+      "detail": "the table reports 2.99 for the row it declares order preserving",
+      "evidence": {
+        "expected": 2.97,
+        "observed": 2.99,
+        "tolerance": 1e-09
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table2.temperature_monotone",
+      "paper_reference": "Table 2 note and row",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Ordinal heads recover 0.43 points",
+      "detail": "no pair of rows differs by 0.43; the same-encoder pair differs by 0.05",
+      "evidence": {
+        "expected": 0.43,
+        "observed": {
+          "panderm_ordinal_vs_swin_nominal": 0.5,
+          "proposed_vs_nominal_region": 0.11999999999999966,
+          "proposed_vs_ordinal_uniform": 0.06999999999999984,
+          "proposed_vs_segmentation_specialist": 0.44999999999999973,
+          "same_encoder_ordinal_vs_nominal": 0.04999999999999982
+        },
+        "tolerance": 0.005
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table1.ordinal_gain",
+      "paper_reference": "Sec. 3.2 \u00b63 and Table 1",
+      "status": "FAIL"
+    },
+    {
+      "claim": "ViT-H+ has 2.8 times the parameters of ViT-L",
+      "detail": "840.3 / 345.3 = 2.434",
+      "evidence": {
+        "expected": 2.8,
+        "observed": 2.4335360556038226,
+        "tolerance": 0.05
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "scaling.parameter_ratio",
+      "paper_reference": "Sec. 3.9 \u00b61",
+      "status": "FAIL"
+    },
+    {
+      "claim": "PASIFormer reduces training cost by 53.5% against PanDerm-L multi-task",
+      "detail": "",
+      "evidence": {
+        "expected": 0.535,
+        "observed": 0.534804753820034,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "cost.panderm_reduction",
+      "paper_reference": "Sec. 4.1 \u00b63",
+      "status": "PASS"
+    },
+    {
+      "claim": "PASIFormer is 0.15 points better than PanDerm-L multi-task",
+      "detail": "",
+      "evidence": {
+        "expected": 0.15,
+        "observed": 0.1499999999999999,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "cost.panderm_gap",
+      "paper_reference": "Sec. 4.1 \u00b63",
+      "status": "PASS"
+    },
+    {
+      "claim": "Unconstrained stratum means reproduce the 2.94 overall",
+      "detail": "",
+      "evidence": {
+        "expected": 2.94,
+        "observed": 2.94156,
+        "tolerance": 0.005
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table4.unconstrained_weighted",
+      "paper_reference": "Table 4 and Table 1",
+      "status": "PASS"
+    },
+    {
+      "claim": "Constrained stratum means reproduce the 2.97 overall",
+      "detail": "",
+      "evidence": {
+        "expected": 2.97,
+        "observed": 2.96786,
+        "tolerance": 0.005
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table4.constrained_weighted",
+      "paper_reference": "Table 4 and Table 1",
+      "status": "PASS"
+    },
+    {
+      "claim": "The constraint removes 60.3% of the whole-patient gap",
+      "detail": "",
+      "evidence": {
+        "expected": 0.603,
+        "observed": 0.603448275862069,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table4.pasi_gap_reduction",
+      "paper_reference": "Table 4 caption",
+      "status": "PASS"
+    },
+    {
+      "claim": "The constraint removes 64.3% of the erythema gap",
+      "detail": "",
+      "evidence": {
+        "expected": 0.643,
+        "observed": 0.6428571428571429,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table4.erythema_gap_reduction",
+      "paper_reference": "Table 4 caption",
+      "status": "PASS"
+    },
+    {
+      "claim": "The constraint costs 0.03 points in the aggregate",
+      "detail": "",
+      "evidence": {
+        "expected": 0.03,
+        "observed": 0.03000000000000025,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table4.aggregate_cost",
+      "paper_reference": "Table 4 caption",
+      "status": "PASS"
+    },
+    {
+      "claim": "0.35 is 1/26 of the 9.1-point standard deviation",
+      "detail": "",
+      "evidence": {
+        "expected": 0.35,
+        "observed": 0.35,
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "protocol.noninferiority_fraction",
+      "paper_reference": "Sec. 2.9 \u00b64",
+      "status": "PASS"
+    },
+    {
+      "claim": "0.35 is 3.8% of one standard deviation",
+      "detail": "",
+      "evidence": {
+        "expected": 0.038,
+        "observed": 0.038461538461538464,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "protocol.noninferiority_percent",
+      "paper_reference": "Sec. 2.9 \u00b64",
+      "status": "PASS"
+    },
+    {
+      "claim": "Initialisation variability is 4.3 times the constraint difference",
+      "detail": "",
+      "evidence": {
+        "expected": 4.3,
+        "observed": 4.333333333333334,
+        "tolerance": 0.05
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "protocol.variability_ratio",
+      "paper_reference": "Sec. 3.10 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "0.03 is 23.1% of the 0.13 initialisation spread",
+      "detail": "",
+      "evidence": {
+        "expected": 0.231,
+        "observed": 0.23076923076923075,
+        "tolerance": 0.0006
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "protocol.variability_share",
+      "paper_reference": "Sec. 3.5 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "Severity strata counts sum to the 291 test sessions",
+      "detail": "",
+      "evidence": {
+        "expected": 291,
+        "observed": 291,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "severity.count_total",
+      "paper_reference": "Sec. 3.4 \u00b62",
+      "status": "PASS"
+    },
+    {
+      "claim": "Dermoscopic probe sets sum to 2,794 images",
+      "detail": "",
+      "evidence": {
+        "expected": 2794,
+        "observed": 2794,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "probe.image_total",
+      "paper_reference": "Sec. 2.1 \u00b63",
+      "status": "PASS"
+    },
+    {
+      "claim": "1024-pixel input with 16-pixel patches yields a 64 by 64 grid",
+      "detail": "",
+      "evidence": {
+        "expected": 64,
+        "observed": 64,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "architecture.patch_grid",
+      "paper_reference": "Sec. 2.4 \u00b61",
+      "status": "PASS"
+    },
+    {
+      "claim": "The Mean row equals the unweighted mean of the three signs",
+      "detail": "",
+      "evidence": {
+        "expected": {
+          "nominal_mae": 0.504,
+          "nominal_qwk": 0.716,
+          "ordinal_mae": 0.364,
+          "ordinal_qwk": 0.845
+        },
+        "observed": {
+          "nominal_mae": 0.5037,
+          "nominal_qwk": 0.7157,
+          "ordinal_mae": 0.3637,
+          "ordinal_qwk": 0.845
+        },
+        "tolerance": 0.001
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "tableA1.means",
+      "paper_reference": "Table A1",
+      "status": "PASS"
+    },
+    {
+      "claim": "A constant-width conformal interval wider than the tolerance cannot retain most sessions",
+      "detail": "mean interval width 6.2 exceeds the 5.0-point tolerance while abstention is 8.4%",
+      "evidence": {
+        "expected": 1.0,
+        "observed": 0.084,
+        "tolerance": 0.01
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "tableA2.abstention_consistency",
+      "paper_reference": "Table A2",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Five calibration families are compared and the last two repeat the probability layer",
+      "detail": "uncalibrated, temperature, isotonic, split conformal, selective",
+      "evidence": {
+        "expected": 5,
+        "observed": 5,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "tableA2.family_count",
+      "paper_reference": "Table A2",
+      "status": "PASS"
+    },
+    {
+      "claim": "The primary MAE clears the pre-specified 3.20-point threshold",
+      "detail": "",
+      "evidence": {
+        "expected": 3.2,
+        "observed": 2.97,
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "success.pasi_threshold",
+      "paper_reference": "Sec. 2.9 \u00b63",
+      "status": "PASS"
+    },
+    {
+      "claim": "The stratum gap clears the pre-specified 0.30-point threshold",
+      "detail": "",
+      "evidence": {
+        "expected": 0.3,
+        "observed": 0.23,
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "success.tone_threshold",
+      "paper_reference": "Sec. 2.9 \u00b63",
+      "status": "PASS"
+    },
+    {
+      "claim": "The reported paired interval contains the point estimate",
+      "detail": "",
+      "evidence": {
+        "expected": 1,
+        "observed": 1,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table1.ci_contains",
+      "paper_reference": "Table 1 footnote",
+      "status": "PASS"
+    },
+    {
+      "claim": "The five-initialisation interval is centred on the full model",
+      "detail": "",
+      "evidence": {
+        "expected": 1,
+        "observed": 1,
+        "tolerance": 0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "table2.ci_contains",
+      "paper_reference": "Table 2 note",
+      "status": "PASS"
+    },
+    {
+      "claim": "77.8% of sessions lie within two PASI points",
+      "detail": "the manuscript prints the value without a supporting column",
+      "evidence": {
+        "expected": null,
+        "observed": "77.8%",
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "text.within_two",
+      "paper_reference": "Sec. 3.2 \u00b62",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "Ordinal heads and the region-aware aggregator add 7.2% FLOPs",
+      "detail": "Table 1 FLOPs differ by 0.5 G between the relevant rows, not 7.2%",
+      "evidence": {
+        "expected": null,
+        "observed": "7.2%",
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "text.flops_share",
+      "paper_reference": "Sec. 4.1 \u00b63",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "The 0.14-grade erythema gap maps to 0.41 PASI points",
+      "detail": "0.41 / 0.14 implies a mean band of 2.93, which is not printed",
+      "evidence": {
+        "expected": null,
+        "observed": 0.41,
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "text.erythema_share",
+      "paper_reference": "Sec. 3.5 \u00b62",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "Inference runs at 42.6 images per second with 11.8 GB peak memory",
+      "detail": "runtime values cannot be recomputed from the printed tables",
+      "evidence": {
+        "expected": null,
+        "observed": "42.6 img/s",
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "runtime.inference_rate",
+      "paper_reference": "Sec. 2.5 \u00b63",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "ViT-H+ training costs 2.3 times ViT-L",
+      "detail": "Table 1 ends at ViT-L",
+      "evidence": {
+        "expected": null,
+        "observed": 2.3,
+        "tolerance": 0.0
+      },
+      "family": "manuscript_arithmetic",
+      "identifier": "scaling.training_cost_ratio",
+      "paper_reference": "Sec. 3.9 \u00b61",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "The supplied cohort reproduces the published plaque and session split counts",
+      "detail": "no harmonised cohort table was supplied; the ordinal layer is not distributed with this release",
+      "evidence": {},
+      "family": "cohort",
+      "identifier": "K01",
+      "paper_reference": "Sec. 2.1",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "No session identifier crosses a split boundary",
+      "detail": "no harmonised cohort table was supplied; the ordinal layer is not distributed with this release",
+      "evidence": {},
+      "family": "cohort",
+      "identifier": "K02",
+      "paper_reference": "Sec. 2.1",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "The four-region session composition reconstructs the plaque total",
+      "detail": "no harmonised cohort table was supplied; the ordinal layer is not distributed with this release",
+      "evidence": {},
+      "family": "cohort",
+      "identifier": "K03",
+      "paper_reference": "Sec. 2.1",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "Near-duplicate groups remain inside a single split",
+      "detail": "no harmonised cohort table was supplied; the ordinal layer is not distributed with this release",
+      "evidence": {},
+      "family": "cohort",
+      "identifier": "K04",
+      "paper_reference": "Sec. 2.1",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "One real session batch completes a forward and backward pass",
+      "detail": "no harmonised cohort table was supplied; the ordinal layer is not distributed with this release",
+      "evidence": {},
+      "family": "cohort",
+      "identifier": "K05",
+      "paper_reference": "Sec. 2.1",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "DINOv3 ViT-L/16 pretrained weights load into the encoder",
+      "detail": "no weight file was supplied; the loader is exercised by the checkpoint round-trip check",
+      "evidence": {
+        "weights": null
+      },
+      "family": "external",
+      "identifier": "E01",
+      "paper_reference": "Sec. 2.4 \u00b61",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "The reported 42.6 images per second and 11.8 GB peak memory reproduce",
+      "detail": "hardware and batch size are not stated in the manuscript",
+      "evidence": {},
+      "family": "external",
+      "identifier": "E02",
+      "paper_reference": "Sec. 2.5 \u00b63",
+      "status": "NOT_RUN"
+    },
+    {
+      "claim": "External S3 transfer reproduces the 3.86-point MAE",
+      "detail": "the external cohort is not distributed with this release",
+      "evidence": {},
+      "family": "external",
+      "identifier": "E03",
+      "paper_reference": "Sec. 3.8 \u00b61",
+      "status": "BLOCKED"
+    },
+    {
+      "claim": "The Docker image builds",
+      "detail": "docker is not installed in the verification environment",
+      "evidence": {},
+      "family": "external",
+      "identifier": "E05",
+      "paper_reference": "Installation",
+      "status": "NOT_RUN"
+    }
+  ],
+  "code_status": "VERIFIED",
+  "counts": {
+    "BLOCKED": 6,
+    "FAIL": 9,
+    "NOT_RUN": 8,
+    "PASS": 64
+  },
+  "environment": {
+    "cuda": false,
+    "device": "cpu",
+    "numpy": "2.4.3",
+    "python": "3.14.0",
+    "torch": "2.11.0"
+  },
+  "limitations": [
+    "The consensus ordinal annotation layer is not distributed; every cohort-dependent check is BLOCKED without a supplied table.",
+    "Pretrained DINOv3 weights are not shipped; the adapter path is verified on an untrained encoder.",
+    "No result in this report is a benchmark score; the only executions are algorithm, shape, gradient, optimisation, checkpoint and statistical checks.",
+    "Manuscript arithmetic failures are properties of the printed tables, not of the implementation."
+  ],
+  "manuscript_status": "FAIL",
+  "overall_status": "PARTIALLY_VERIFIED",
+  "package": "pasiformer",
+  "paper_title": "PASIFormer: A Multi-Task Vision-Transformer Framework for Joint Lesion Segmentation and PASI Estimation from Clinical Skin Images",
+  "schema": 1
+}

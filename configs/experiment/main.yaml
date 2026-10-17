@@ -1,0 +1,97 @@
+name: main
+variant: pasiformer
+
+guideline:
+  weights: [0.10, 0.30, 0.20, 0.40]
+  max_band: 6
+
+encoder:
+  name: dinov3_vit_l16
+  image_size: 1024
+  patch_size: 16
+  embed_dim: 1024
+  depth: 24
+  num_heads: 16
+  mlp_ratio: 4.0
+  lora_rank: 8
+  lora_alpha: 16.0
+  frozen: true
+  weights: null
+  drop_path: 0.0
+
+heads:
+  embed_dim: 256
+  decoder_dim: 256
+  decoder_steps: 4
+  decoder_blocks: 3
+  grades: 5
+  signs: 3
+  region_classes: 5
+  dropout: 0.0
+
+loss:
+  seg: 1.0
+  ordinal: 1.0
+  region: 0.4
+  area: 0.3
+  group_dro: 0.25
+  adversarial: 0.1
+  session: 1.0
+  dice_weight: 1.0
+  bce_weight: 1.0
+  band_weight: 0.5
+  dro_eta: 0.1
+  tone_groups: 2
+  tone_hidden: 128
+
+train:
+  epochs: 30
+  batch_sessions: 4
+  grad_accum: 8
+  world_size: 1
+  lr: 0.0002
+  adapter_lr: 0.0005
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+  precision: bf16
+  seed: 0
+  seeds: [0, 1, 2, 3, 4]
+  num_workers: 4
+  log_every: 20
+  checkpoint_every: 1
+  output_dir: runs
+  resume: null
+
+calibration:
+  alpha: 0.10
+  selective_alpha: 0.10
+  tolerance: 5.0
+  temperature_init: 1.0
+  fit_temperature: true
+  bins: 15
+
+benchmark:
+  table: null
+  image_root: data
+  expected_plaques: 4186
+  expected_sessions: 1164
+  split_plaques: [2513, 628, 1045]
+  split_sessions: [698, 175, 291]
+  external_plaques: 738
+  external_sessions: 246
+  dedup_hamming: 6
+
+provenance:
+  epochs: engineering_default
+  batch_sessions: engineering_default
+  grad_accum: engineering_default
+  lr: engineering_default
+  adapter_lr: engineering_default
+  weight_decay: engineering_default
+  warmup_ratio: engineering_default
+  precision: engineering_default
+  loss_weights: paper_sec_2_5
+  seeds: paper_five_initialisations
+  alpha: paper_sec_2_6
+  tolerance: paper_sec_2_6

@@ -1,0 +1,23 @@
+table: null
+image_root: data
+expected_plaques: 4186
+expected_sessions: 1164
+split_plaques: [2513, 628, 1045]
+split_sessions: [698, 175, 291]
+external_plaques: 738
+external_sessions: 246
+dedup_hamming: 6
+columns:
+  plaque_id: string
+  session_id: string
+  source: S1 | S2 | S3
+  split: train | val | test | external
+  image: relative path
+  mask: relative path or empty
+  region: head | trunk | upper | lower | unknown
+  area_fraction: 0-1 or empty
+  erythema: 0-4
+  induration: 0-4
+  desquamation: 0-4
+  fitzpatrick: 1-6
+  adjudicated: true | false

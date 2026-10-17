@@ -1,0 +1,35 @@
+Third-party material
+
+Skin Condition Image Network (SCIN)
+  Custodian: Google Research
+  Licence: Creative Commons Attribution 4.0
+  https://github.com/google-research-datasets/scin
+
+Fitzpatrick17k
+  Custodian: Groh et al.
+  Licence: Creative Commons Attribution-NonCommercial 4.0
+  https://github.com/mattgroh/fitzpatrick17k
+
+ISIC 2018 boundary set
+  Custodian: International Skin Imaging Collaboration
+  Licence: Creative Commons Attribution-NonCommercial 4.0
+  https://challenge.isic-archive.com/data/
+
+PH2
+  Custodian: Universidade do Porto
+  Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  https://www.fc.up.pt/addi/ph2%20database.html
+
+HAM10000
+  Custodian: Tschandl, Rosendahl and Kittler
+  Licence: Creative Commons Attribution-NonCommercial 4.0
+  Source collection behind the ISIC 2018 boundary set.
+
+DINOv3
+  Custodian: Meta Platforms
+  This repository contains an architecture compatible with DINOv3 ViT-L/16 and
+  no pretrained DINOv3 weights. Weight use is governed by the DINOv3 licence.
+
+PanDerm, MedSAM, SegFormer, Swin and ResNet names identify the comparison
+families discussed in the manuscript. No pretrained checkpoints from those
+projects are redistributed here.

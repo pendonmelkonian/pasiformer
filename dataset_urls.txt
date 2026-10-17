@@ -1,0 +1,24 @@
+# Verified on 2026-10-17 with a redirect-following HEAD request.
+# Each entry is the custodian's canonical page.
+
+S1 Skin Condition Image Network (SCIN)
+https://github.com/google-research-datasets/scin
+licence: CC BY 4.0
+
+S3 Fitzpatrick17k psoriasis class
+https://github.com/mattgroh/fitzpatrick17k
+licence: CC BY-NC 4.0
+
+ISIC 2018 boundary set (2,594 images)
+https://challenge.isic-archive.com/data/
+licence: CC BY-NC 4.0
+
+PH2 (200 images)
+https://www.fc.up.pt/addi/ph2%20database.html
+licence: CC BY-NC-SA 4.0
+
+# HAM10000 is the source collection behind the ISIC 2018 boundary set; its
+# Dataverse landing page returned a bot challenge, so no separate URL is kept.
+
+# S2 is described in Sec. 2.1 as a dermatologist-bordered psoriasis area
+# collection but is not named, so no URL is listed here.

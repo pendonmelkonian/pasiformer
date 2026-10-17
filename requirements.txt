@@ -1,0 +1,9 @@
+torch>=2.3
+numpy>=1.26
+PyYAML>=6.0
+Pillow>=10.2
+pytest>=8.0
+ruff>=0.6
+black>=24.4
+isort>=5.13
+mypy>=1.10

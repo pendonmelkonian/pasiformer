@@ -1,0 +1,21 @@
+epochs: 30
+batch_sessions: 4
+grad_accum: 8
+world_size: 1
+lr: 0.0002
+adapter_lr: 0.0005
+weight_decay: 0.01
+warmup_ratio: 0.05
+grad_clip: 1.0
+precision: bf16
+seed: 0
+seeds: [0, 1, 2, 3, 4]
+num_workers: 4
+log_every: 20
+checkpoint_every: 1
+provenance:
+  epochs: engineering_default
+  batch_sessions: engineering_default
+  grad_accum: engineering_default
+  lr: engineering_default
+  adapter_lr: engineering_default

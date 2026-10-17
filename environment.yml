@@ -1,0 +1,11 @@
+name: pasiformer
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - pytorch>=2.3
+  - numpy>=1.26
+  - pyyaml>=6.0
+  - pillow>=10.2
+  - pytest>=8.0

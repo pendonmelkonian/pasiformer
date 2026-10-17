@@ -1,0 +1,36 @@
+name: baseline_segmentation_specialist
+variant: segmentation_specialist
+encoder:
+  name: gated_unet
+  image_size: 1024
+  patch_size: 16
+  lora_rank: 8
+  lora_alpha: 16.0
+  frozen: false
+heads:
+  embed_dim: 256
+  decoder_dim: 256
+  grades: 5
+loss:
+  seg: 1.0
+  ordinal: 1.0
+  region: 0.4
+  area: 0.3
+  group_dro: 0.25
+  adversarial: 0.1
+  session: 1.0
+train:
+  epochs: 30
+  batch_sessions: 4
+  grad_accum: 8
+  lr: 0.0002
+  adapter_lr: 0.0005
+  precision: bf16
+  seeds: [0, 1, 2, 3, 4]
+calibration:
+  alpha: 0.10
+  tolerance: 5.0
+benchmark:
+  image_root: data
+provenance:
+  table: table_1
